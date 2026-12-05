@@ -3,7 +3,7 @@ import pandas as pd
 
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
-from schemas import CustomerInput
+from .schemas import CustomerInput
 
 
 # Load the saved production model and threshold
