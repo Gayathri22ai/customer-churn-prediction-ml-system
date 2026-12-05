@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, FiniteFloat
 
 # Load the saved production model and threshold
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "models" / "customer_churn_trend_pipeline.joblib"
+MODEL_PATH = BASE_DIR.parent / "artifacts" / "customer_churn_trend_pipeline.joblib"
 
 artifact = joblib.load(MODEL_PATH)
 pipeline = artifact["pipeline"]
