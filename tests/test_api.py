@@ -1,4 +1,3 @@
-
 from fastapi.testclient import TestClient
 from serving.app import app
 
@@ -33,16 +32,12 @@ def valid_customer_payload():
 
 def test_health_endpoint():
     response = client.get("/health")
-
     assert response.status_code == 200
     assert response.json()["status"] == "healthy"
 
 
 def test_prediction_endpoint():
-    customer = valid_customer_payload()
-
-    response = client.post("/predict", json=customer)
-
+    response = client.post("/predict", json=valid_customer_payload())
     assert response.status_code == 200
     assert "churn_probability" in response.json()
     assert "churn_label" in response.json()
@@ -50,23 +45,18 @@ def test_prediction_endpoint():
 
 def test_missing_feature_rejected():
     response = client.post("/predict", json={"Age": 35})
-
     assert response.status_code == 422
 
 
 def test_unexpected_feature_rejected():
     customer = valid_customer_payload()
     customer["UnexpectedFeature"] = 100
-
     response = client.post("/predict", json=customer)
-
     assert response.status_code == 422
 
 
 def test_invalid_numerical_input_rejected():
     customer = valid_customer_payload()
     customer["Age"] = "not-a-number"
-
     response = client.post("/predict", json=customer)
-
     assert response.status_code == 422
