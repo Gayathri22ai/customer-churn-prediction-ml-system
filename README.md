@@ -81,15 +81,25 @@ Performance measurements obtained through in-process API testing are documented 
 
 ## 8. Repository Structure
 
+## 8. Repository Structure
+
 ```text
 customer-churn-prediction-ml-system/
 │
 ├── artifacts/
 │   └── customer_churn_trend_pipeline.joblib
 │
+├── data/
+│   └── README.md
+│
 ├── serving/
 │   ├── app.py
 │   └── schemas.py
+│
+├── src/
+│   ├── data_pipeline.py
+│   ├── train.py
+│   └── evaluate.py
 │
 ├── tests/
 │   └── test_api.py
@@ -98,6 +108,8 @@ customer-churn-prediction-ml-system/
 ├── requirements.txt
 └── README.md
 ```
+
+The `data/` directory contains instructions for placing the three required dataset files locally. Raw dataset files are not included in the public repository.
 
 ## 9. Setup and Execution
 
